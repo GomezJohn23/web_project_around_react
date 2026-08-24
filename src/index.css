@@ -10,6 +10,7 @@
 @import url("/blocks/card.css");
 @import url("/blocks/popup.css");
 
+
 .popup__error {
   color: red;
   font-size: 12px;
