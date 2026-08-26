@@ -56,6 +56,7 @@ function App() {
     try {
       await api.deleteCard(card._id);
       setCards((state) => state.filter((c) => c._id !== card._id));
+      handleClosePopup();
     } catch (error) {
       console.error(error);
     }

@@ -1,4 +1,5 @@
 import type { CardData, PopupConfig } from '../../../types/types';
+import ConfirmDelete from '../Popup/ConfirmDelete/ConfirmDelete';
 import ImagePopup from '../Popup/ImagePopup/ImagePopup';
 
 type CardProps = {
@@ -13,6 +14,13 @@ export default function Card(props: CardProps): React.JSX.Element {
 
   const imageComponent: PopupConfig = {
     children: <ImagePopup card={props.card} />,
+  };
+
+  const confirmDeletePopup: PopupConfig = {
+    title: '¿Estás seguro/a?',
+    children: (
+      <ConfirmDelete onConfirm={() => props.handleCardDelete(props.card)} />
+    ),
   };
 
   const cardLikeButtonClassName = `card__like-button ${
@@ -31,7 +39,7 @@ export default function Card(props: CardProps): React.JSX.Element {
         aria-label='Delete card'
         className='card__delete-button'
         type='button'
-        onClick={() => props.handleCardDelete(props.card)}
+        onClick={() => props.handleOpenPopup(confirmDeletePopup)}
       />
       <div className='card__description'>
         <h2 className='card__title'>{name}</h2>
